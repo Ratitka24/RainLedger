@@ -48,6 +48,7 @@ I2C_HandleTypeDef hi2c1;
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
+ADC_HandleTypeDef hadc1;
 
 /* USER CODE END PV */
 
@@ -66,13 +67,36 @@ static void MX_USART2_UART_Init(void);
 int __io_putchar(int ch)
 {
   uint8_t byte = (uint8_t)ch;
-  if (HAL_UART_Transmit(&huart2, &byte, 1, HAL_MAX_DELAY) != HAL_OK)
+  if (HAL_UART_Transmit(&huart2, &byte, 1, 10U) != HAL_OK)
   {
     return EOF;
   }
   return ch;
 }
 
+static HAL_StatusTypeDef dial_init(void)
+{
+  __HAL_RCC_ADC_CLK_ENABLE();
+  GPIO_InitTypeDef pin = {.Pin=GPIO_PIN_0, .Mode=GPIO_MODE_ANALOG};
+  HAL_GPIO_Init(GPIOA, &pin);
+  pin = (GPIO_InitTypeDef){.Pin=GPIO_PIN_10, .Mode=GPIO_MODE_INPUT, .Pull=GPIO_PULLUP};
+  HAL_GPIO_Init(GPIOA, &pin);
+  hadc1.Instance = ADC1;
+  hadc1.Init = (ADC_InitTypeDef){
+    .ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV4,
+    .Resolution = ADC_RESOLUTION_12B, .DataAlign = ADC_DATAALIGN_RIGHT,
+    .ScanConvMode = ADC_SCAN_DISABLE, .EOCSelection = ADC_EOC_SINGLE_CONV,
+    .NbrOfConversion = 1, .ExternalTrigConv = ADC_SOFTWARE_START,
+    .SamplingTimeCommon1 = ADC_SAMPLETIME_79CYCLES_5,
+    .SamplingTimeCommon2 = ADC_SAMPLETIME_79CYCLES_5,
+    .Overrun = ADC_OVR_DATA_OVERWRITTEN
+  };
+  HAL_StatusTypeDef rc = HAL_ADC_Init(&hadc1);
+  if (rc != HAL_OK) return rc;
+  ADC_ChannelConfTypeDef ch = {.Channel=ADC_CHANNEL_0, .Rank=ADC_REGULAR_RANK_1,
+                             .SamplingTime=ADC_SAMPLINGTIME_COMMON_1};
+  return HAL_ADC_ConfigChannel(&hadc1, &ch);
+}
 /* USER CODE END 0 */
 
 /**
@@ -88,7 +112,7 @@ int main(void)
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  HAL_Init();
+  if (HAL_Init() != HAL_OK) Error_Handler();
 
   /* USER CODE BEGIN Init */
 
@@ -107,7 +131,12 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  printf("STM32C031C6 ready\r\n");
+  unsigned adc = dial_init();
+  printf("RainLedger L1 sys=%lu UART=OK I2C=OK ADC=%u\r\n",
+         (unsigned long)SystemCoreClock, adc);
+  unsigned probe = HAL_I2C_IsDeviceReady(&hi2c1, 0x77U << 1, 1, 10);
+  printf("probe addr=77 status=%u err=%lu\r\n", probe, (unsigned long)hi2c1.ErrorCode);
+  uint32_t next = 1000, n = 0;
 
   /* USER CODE END 2 */
 
@@ -118,9 +147,12 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    uint32_t now = HAL_GetTick();
+    if ((int32_t)(now - next) < 0) continue;
+    next += 1000;
     HAL_GPIO_TogglePin(Led_GPIO_Port, Led_Pin);
-    printf("tick %lu\r\n", (unsigned long)(HAL_GetTick() / 1000U));
-    HAL_Delay(1000);
+    printf("tick %lu ms=%lu led=%u\r\n", (unsigned long)++n, (unsigned long)now,
+           (unsigned)HAL_GPIO_ReadPin(Led_GPIO_Port, Led_Pin));
   }
   /* USER CODE END 3 */
 }
@@ -263,7 +295,7 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(Led_GPIO_Port, Led_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(Led_GPIO_Port, Led_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : User_Button_Pin */
   GPIO_InitStruct.Pin = User_Button_Pin;
