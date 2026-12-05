@@ -23,6 +23,7 @@
 /* USER CODE BEGIN Includes */
 
 #include <stdio.h>
+#include "board.h"
 
 /* USER CODE END Includes */
 
@@ -131,30 +132,11 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  unsigned adc = dial_init();
-  printf("RainLedger L1 sys=%lu UART=OK I2C=OK ADC=%u\r\n",
-         (unsigned long)SystemCoreClock, adc);
-  unsigned probe = HAL_I2C_IsDeviceReady(&hi2c1, 0x77U << 1, 1, 10);
-  printf("probe addr=77 status=%u err=%lu\r\n", probe, (unsigned long)hi2c1.ErrorCode);
-  uint32_t next = 1000, n = 0;
-
+  if (dial_init()!=HAL_OK) Error_Handler();
+  begin_board();
+  bench();
   /* USER CODE END 2 */
-
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
-  while (1)
-  {
-    /* USER CODE END WHILE */
-
-    /* USER CODE BEGIN 3 */
-    uint32_t now = HAL_GetTick();
-    if ((int32_t)(now - next) < 0) continue;
-    next += 1000;
-    HAL_GPIO_TogglePin(Led_GPIO_Port, Led_Pin);
-    printf("tick %lu ms=%lu led=%u\r\n", (unsigned long)++n, (unsigned long)now,
-           (unsigned)HAL_GPIO_ReadPin(Led_GPIO_Port, Led_Pin));
-  }
-  /* USER CODE END 3 */
+  while (1) {}
 }
 
 /**
