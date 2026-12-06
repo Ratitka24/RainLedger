@@ -1,0 +1,147 @@
+RainLedger L2
+TEST addr=76 fault=1
+SELF gpio=0 adc_err=0 id=55 air_err=0
+OBS ms=29 raw=0 um=100 gpio=0 n=0 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=118 raw=0 um=100 gpio=0 n=0 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=218 raw=0 um=100 gpio=0 n=0 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=318 raw=0 um=100 gpio=0 n=0 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=418 raw=0 um=100 gpio=1 n=0 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=431 n=1 um=100
+OBS ms=518 raw=0 um=100 gpio=1 n=1 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=618 raw=0 um=100 gpio=0 n=1 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=718 raw=0 um=100 gpio=0 n=1 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=818 raw=0 um=100 gpio=1 n=1 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=831 n=2 um=100
+OBS ms=918 raw=0 um=100 gpio=1 n=2 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=1018 raw=0 um=100 gpio=0 n=2 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=1118 raw=0 um=100 gpio=0 n=2 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=1218 raw=2048 um=100 gpio=1 n=2 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=1231 n=3 um=100
+OBS ms=1318 raw=2048 um=300 gpio=1 n=3 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=1418 raw=2048 um=300 gpio=0 n=3 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=1518 raw=2048 um=300 gpio=0 n=3 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=1618 raw=2048 um=300 gpio=1 n=3 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=1631 n=4 um=300
+OBS ms=1718 raw=2048 um=300 gpio=1 n=4 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=1818 raw=2048 um=300 gpio=0 n=4 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=1918 raw=2048 um=300 gpio=0 n=4 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=2018 raw=2048 um=300 gpio=1 n=4 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=2031 n=5 um=300
+OBS ms=2118 raw=2048 um=300 gpio=1 n=5 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=2218 raw=2048 um=300 gpio=0 n=5 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=2318 raw=2048 um=300 gpio=0 n=5 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=2418 raw=4095 um=300 gpio=1 n=5 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=2431 n=6 um=300
+OBS ms=2518 raw=4095 um=500 gpio=1 n=6 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=2618 raw=4095 um=500 gpio=0 n=6 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=2718 raw=4095 um=500 gpio=0 n=6 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=2818 raw=4095 um=500 gpio=1 n=6 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=2831 n=7 um=500
+OBS ms=2918 raw=4095 um=500 gpio=1 n=7 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=3018 raw=4095 um=500 gpio=0 n=7 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=3118 raw=4095 um=500 gpio=0 n=7 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=3206 raw=4095 um=500 gpio=1 n=7 Pa=0 dC=0 fault=2 adc_err=0
+TIP ms=3225 n=8 um=500
+OBS ms=3306 raw=4095 um=500 gpio=1 n=8 Pa=0 dC=0 fault=2 adc_err=0
+OBS ms=3406 raw=4095 um=500 gpio=0 n=8 Pa=0 dC=0 fault=2 adc_err=0
+OBS ms=3506 raw=4095 um=500 gpio=0 n=8 Pa=0 dC=0 fault=2 adc_err=0
+OBS ms=3606 raw=4095 um=500 gpio=1 n=8 Pa=0 dC=0 fault=2 adc_err=0
+TIP ms=3625 n=9 um=500
+OBS ms=3706 raw=0 um=100 gpio=1 n=9 Pa=0 dC=0 fault=2 adc_err=0
+OBS ms=3806 raw=0 um=100 gpio=0 n=9 Pa=0 dC=0 fault=2 adc_err=0
+OBS ms=3906 raw=0 um=100 gpio=0 n=9 Pa=0 dC=0 fault=2 adc_err=0
+TIP ms=4027 n=10 um=100
+OBS ms=4030 raw=0 um=100 gpio=1 n=10 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=4118 raw=0 um=100 gpio=1 n=10 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=4218 raw=0 um=100 gpio=0 n=10 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=4318 raw=0 um=100 gpio=0 n=10 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=4418 raw=0 um=100 gpio=1 n=10 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=4431 n=11 um=100
+OBS ms=4518 raw=0 um=100 gpio=1 n=11 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=4618 raw=0 um=100 gpio=0 n=11 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=4718 raw=0 um=100 gpio=0 n=11 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=4818 raw=2048 um=100 gpio=1 n=11 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=4831 n=12 um=100
+OBS ms=4918 raw=2048 um=300 gpio=1 n=12 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=5018 raw=2048 um=300 gpio=0 n=12 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=5118 raw=2048 um=300 gpio=0 n=12 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=5218 raw=2048 um=300 gpio=1 n=12 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=5231 n=13 um=300
+OBS ms=5318 raw=2048 um=300 gpio=1 n=13 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=5418 raw=2048 um=300 gpio=0 n=13 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=5518 raw=2048 um=300 gpio=0 n=13 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=5618 raw=2048 um=300 gpio=1 n=13 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=5631 n=14 um=300
+OBS ms=5718 raw=2048 um=300 gpio=1 n=14 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=5818 raw=2048 um=300 gpio=0 n=14 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=5918 raw=2048 um=300 gpio=0 n=14 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=6018 raw=4095 um=300 gpio=1 n=14 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=6031 n=15 um=300
+OBS ms=6118 raw=4095 um=500 gpio=1 n=15 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=6218 raw=4095 um=500 gpio=0 n=15 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=6318 raw=4095 um=500 gpio=0 n=15 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=6418 raw=4095 um=500 gpio=1 n=15 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=6431 n=16 um=500
+OBS ms=6518 raw=4095 um=500 gpio=1 n=16 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=6618 raw=4095 um=500 gpio=0 n=16 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=6718 raw=4095 um=500 gpio=0 n=16 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=6818 raw=4095 um=500 gpio=1 n=16 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=6831 n=17 um=500
+OBS ms=6918 raw=4095 um=500 gpio=1 n=17 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=7018 raw=4095 um=500 gpio=0 n=17 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=7118 raw=4095 um=500 gpio=0 n=17 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=7218 raw=0 um=500 gpio=1 n=17 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=7231 n=18 um=500
+OBS ms=7318 raw=0 um=100 gpio=1 n=18 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=7418 raw=0 um=100 gpio=0 n=18 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=7518 raw=0 um=100 gpio=0 n=18 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=7618 raw=0 um=100 gpio=1 n=18 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=7631 n=19 um=100
+OBS ms=7718 raw=0 um=100 gpio=1 n=19 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=7818 raw=0 um=100 gpio=0 n=19 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=7918 raw=0 um=100 gpio=0 n=19 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=8018 raw=0 um=100 gpio=1 n=19 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=8031 n=20 um=100
+OBS ms=8118 raw=0 um=100 gpio=1 n=20 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=8218 raw=0 um=100 gpio=0 n=20 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=8318 raw=0 um=100 gpio=0 n=20 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=8418 raw=2048 um=100 gpio=1 n=20 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=8431 n=21 um=100
+OBS ms=8518 raw=2048 um=300 gpio=1 n=21 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=8618 raw=2048 um=300 gpio=0 n=21 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=8718 raw=2048 um=300 gpio=0 n=21 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=8818 raw=2048 um=300 gpio=1 n=21 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=8831 n=22 um=300
+OBS ms=8918 raw=2048 um=300 gpio=1 n=22 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=9018 raw=2048 um=300 gpio=0 n=22 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=9118 raw=2048 um=300 gpio=0 n=22 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=9218 raw=2048 um=300 gpio=1 n=22 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=9231 n=23 um=300
+OBS ms=9318 raw=2048 um=300 gpio=1 n=23 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=9418 raw=2048 um=300 gpio=0 n=23 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=9518 raw=2048 um=300 gpio=0 n=23 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=9618 raw=4095 um=300 gpio=1 n=23 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=9631 n=24 um=300
+OBS ms=9718 raw=4095 um=500 gpio=1 n=24 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=9818 raw=4095 um=500 gpio=0 n=24 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=9918 raw=4095 um=500 gpio=0 n=24 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=10018 raw=4095 um=500 gpio=1 n=24 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=10031 n=25 um=500
+OBS ms=10118 raw=4095 um=500 gpio=1 n=25 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=10218 raw=4095 um=500 gpio=0 n=25 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=10318 raw=4095 um=500 gpio=0 n=25 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=10418 raw=4095 um=500 gpio=1 n=25 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=10431 n=26 um=500
+OBS ms=10518 raw=4095 um=500 gpio=1 n=26 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=10618 raw=4095 um=500 gpio=0 n=26 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=10718 raw=4095 um=500 gpio=0 n=26 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=10818 raw=0 um=500 gpio=1 n=26 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=10831 n=27 um=500
+OBS ms=10918 raw=0 um=100 gpio=1 n=27 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=11018 raw=0 um=100 gpio=0 n=27 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=11118 raw=0 um=100 gpio=0 n=27 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=11218 raw=0 um=100 gpio=1 n=27 Pa=99750 dC=210 fault=0 adc_err=0
+TIP ms=11231 n=28 um=100
+OBS ms=11318 raw=0 um=100 gpio=1 n=28 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=11418 raw=0 um=100 gpio=0 n=28 Pa=99750 dC=210 fault=0 adc_err=0
+OBS ms=11518 raw=0 um=100 gpio=0 n=28 Pa=99750 dC=210 fault=0 adc_err=0
