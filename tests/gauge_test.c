@@ -32,10 +32,11 @@ static enum Fault command(void *ctx,uint8_t reg,uint8_t value)
     assert(reg==0xf4 && ((r->pos==3 && value==0x2e) || (r->pos==5 && value==0x34)));
     return r->fail==r->pos?r->err:OK;
 }
+static uint32_t end_at(void) { return 30; }
 int main(void)
 {
     Replay r={.id=0x55};
-    Barometer b={.bus={&r,read_frame,command}};
+    Barometer b={.bus={&r,read_frame,command,NULL}};
     assert(!convert(&b,0,false) && !convert(&b,1,true));
     assert(!convert(&b,6,false) && r.pos==3);
     assert(!convert(&b,7,false) && convert(&b,13,false));
@@ -53,6 +54,8 @@ int main(void)
     }
     r=(Replay){.id=0x56};assert(identify(&b)==WRONG_ID);
     r=(Replay){.id=0x55,.corrupt=true};assert(identify(&b)==TRIM);
+    r=(Replay){.id=0x55}; b.id=0; b.bus.now=end_at;
+    assert(!convert(&b,2,true) && b.due==36 && !convert(&b,35,false) && r.pos==3);
     Scale s={0};
     assert(calibrate(&s,0)==100);
     for (int i=0;i<5;++i) calibrate(&s,2050);

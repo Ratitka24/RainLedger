@@ -106,9 +106,24 @@ static enum Fault put(void *ctx,uint8_t reg,uint8_t value)
     if (!e) e=send_byte(value);
     return stop_bus(e);
 }
-Wire air_wire(void) {return (Wire){NULL,get,put};}
+Wire air_wire(void) {return (Wire){NULL,get,put,HAL_GetTick};}
 enum Fault probe_empty(void)
 {
     HAL_GPIO_WritePin(GPIOA,GPIO_PIN_4,GPIO_PIN_SET);
     return stop_bus(address(0xec));
+}
+
+static volatile uint32_t last_edge;
+void HAL_GPIO_EXTI_Rising_Callback(uint16_t pin)
+{
+    if (pin==GPIO_PIN_10) last_edge=HAL_GetTick();
+}
+void HAL_GPIO_EXTI_Falling_Callback(uint16_t pin)
+{
+    if (pin==GPIO_PIN_10) last_edge=HAL_GetTick();
+}
+bool contact_quiet(uint32_t now)
+{
+    // Extra tick covers phase uncertainty of the 1 ms clock.
+    return (int32_t)(now-last_edge)>=21;
 }

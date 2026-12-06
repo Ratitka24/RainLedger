@@ -53,14 +53,14 @@ bool convert(Barometer *b, uint32_t ms, bool launch)
         if (!launch) return false;
         if (!b->id || b->error) e = identify(b);
         if (!e) e = b->bus.write(b->bus.ctx, 0xf4, 0x2e);
-        if (!e) { b->phase=1; b->due=ms+6; return false; }
+        if (!e) { b->phase=1; b->due=(b->bus.now ? b->bus.now() : ms)+6; return false; }
     } else {
         if ((int32_t)(ms-b->due)<0) return false;
         e = b->bus.read(b->bus.ctx,0xf6,pair,2);
         if (!e && b->phase==1) {
             b->ut = be(pair);
             e = b->bus.write(b->bus.ctx,0xf4,0x34);
-            if (!e) { b->phase=2; b->due=ms+6; return false; }
+            if (!e) { b->phase=2; b->due=(b->bus.now ? b->bus.now() : ms)+6; return false; }
         } else if (!e) {
             e = compensate(&b->trim,b->ut,be(pair),&b->last);
         }

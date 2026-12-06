@@ -7,6 +7,7 @@ typedef struct {
     void *ctx;
     enum Fault (*read)(void *, uint8_t reg, uint8_t *dst, unsigned count);
     enum Fault (*write)(void *, uint8_t reg, uint8_t value);
+    uint32_t (*now)(void);
 } Wire;
 typedef struct {
     int16_t ac1, ac2, ac3, b1, b2, mb, mc, md;

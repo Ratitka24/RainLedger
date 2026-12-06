@@ -16,7 +16,9 @@ void bench(void)
     printf("TEST addr=76 fault=%u\r\n",anomaly);
     for (;;) {
         uint32_t now=HAL_GetTick();
-        if (tip(&c,contact_down(),now)) {
+        bool raw=contact_down();
+        if (raw!=c.raw) { c.raw=raw; c.since=now; }
+        if (contact_quiet(now) && now-c.since>=21 && tip(&c,raw,now)) {
             flip_led();
             printf("TIP ms=%lu n=%u um=%u\r\n",now,++tips,scale.um);
         }

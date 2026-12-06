@@ -80,7 +80,7 @@ static HAL_StatusTypeDef dial_init(void)
   __HAL_RCC_ADC_CLK_ENABLE();
   GPIO_InitTypeDef pin = {.Pin=GPIO_PIN_0, .Mode=GPIO_MODE_ANALOG};
   HAL_GPIO_Init(GPIOA, &pin);
-  pin = (GPIO_InitTypeDef){.Pin=GPIO_PIN_10, .Mode=GPIO_MODE_INPUT, .Pull=GPIO_PULLUP};
+  pin = (GPIO_InitTypeDef){.Pin=GPIO_PIN_10, .Mode=GPIO_MODE_IT_RISING_FALLING, .Pull=GPIO_PULLUP};
   HAL_GPIO_Init(GPIOA, &pin);
   hadc1.Instance = ADC1;
   hadc1.Init = (ADC_InitTypeDef){
