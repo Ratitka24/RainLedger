@@ -138,9 +138,17 @@ static void init(void)
     setup_clock();
     air.bus=air_wire();
     report("RainLedger " REV " LOOP");
+    contact.raw=contact_down();
+    report("I %u %u",HAL_GetTick(),contact.raw);
     dial();
     weather(true);
     while (air.phase) weather(false);
+    // Retry a slow sensor while the remaining boot budget allows it.
+    for (unsigned retry=100; air.error && retry<=400; retry+=100) {
+        while (HAL_GetTick()<retry) {}
+        weather(true);
+        while (air.phase) weather(false);
+    }
     ready=sd_begin() && mount_log(&journal);
     ledger.open.seq=journal.latest+1;
     report("BOOT %u %u %u %u %u %u %u %u",HAL_GetTick(),adc_first,air_first,contact_down(),ready,journal.latest,journal.good,journal.corrupt);
