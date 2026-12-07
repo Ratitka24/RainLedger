@@ -46,7 +46,8 @@
       "top": -178,
       "left": -200,
       "attrs": {
-        "channelNames": "SCL,SDA,TX,LED,TIP,ADC,REQ,RX"
+        "channelNames": "DUMP,WRITE,TX,LED,TIP,ADC,REQ,RX",
+        "bufferSize": "8000000"
       }
     },
     {
@@ -66,6 +67,13 @@
       "attrs": {
         "value": "4700"
       }
+    },
+    {
+      "type": "wokwi-microsd-card",
+      "id": "sd",
+      "left": -245,
+      "top": -195,
+      "attrs": {}
     }
   ],
   "connections": [
@@ -166,13 +174,13 @@
       []
     ],
     [
-      "nucleo:PB8",
+      "nucleo:PB3",
       "la:D0",
       "gray",
       []
     ],
     [
-      "nucleo:PB9",
+      "nucleo:PB4",
       "la:D1",
       "gray",
       []
@@ -211,6 +219,42 @@
       "nucleo:PA3",
       "la:D7",
       "gray",
+      []
+    ],
+    [
+      "nucleo:PB12",
+      "sd:CS",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PB13",
+      "sd:SCK",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PB14",
+      "sd:DO",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PB15",
+      "sd:DI",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "sd:VCC",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "sd:GND",
+      "purple",
       []
     ]
   ],

@@ -6,9 +6,10 @@ image:
 	docker build -t $(IMAGE) docker
 
 build: image
+	@test -e rain.img || dd if=/dev/zero of=rain.img bs=1048576 count=8
 	docker run --rm -v "$(CURDIR):/workspace" -w /workspace \
 		--user "$(shell id -u):$(shell id -g)" $(IMAGE) \
-		make -C firmware all
+		make -C firmware REV=$(shell git log -1 --format=%h -- firmware) all
 
 clean:
 	$(MAKE) -C firmware clean
@@ -22,6 +23,8 @@ test:
 	mkdir -p firmware/build
 	$(CC) $(HOST_FLAGS) $(HOST_SRC) tests/gauge_test.c -o firmware/build/test_gauge
 	./firmware/build/test_gauge
+	$(CC) $(HOST_FLAGS) $(HOST_SRC) tests/ledger_test.c -o firmware/build/test_ledger
+	./firmware/build/test_ledger
 
 coverage: test
 	clang $(HOST_FLAGS) -fprofile-instr-generate -fcoverage-mapping $(HOST_SRC) tests/gauge_test.c -o firmware/build/cover

@@ -4,3 +4,8 @@ firmware = 'firmware/build/firmware.hex'
 elf = 'firmware/build/firmware.elf'
 vcdFile = "wokwi.vcd"
 rfc2217ServerPort = 49173
+
+[[sdcard]]
+image = "rain.img"
+size = "8M"
+writeback = true

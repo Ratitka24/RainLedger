@@ -128,6 +128,7 @@ C_INCLUDES =  \
 ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -Wextra -fdata-sections -ffunction-sections
 
 CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -Wextra -fdata-sections -ffunction-sections
+CFLAGS += -fstack-usage -DREV=\"$(REV)\"
 
 ifeq ($(DEBUG), 1)
 CFLAGS += -g -gdwarf-2
