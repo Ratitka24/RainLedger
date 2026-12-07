@@ -24,6 +24,7 @@
 
 #include <stdio.h>
 #include "board.h"
+#include "instrument.h"
 
 /* USER CODE END Includes */
 
@@ -107,6 +108,7 @@ static HAL_StatusTypeDef dial_init(void)
 int main(void)
 {
   /* USER CODE BEGIN 1 */
+  paint();
 
   /* USER CODE END 1 */
 

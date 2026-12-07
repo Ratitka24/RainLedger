@@ -1,3 +1,4 @@
+#include "instrument.h"
 #include "main.h"
 #include "board.h"
 extern ADC_HandleTypeDef hadc1;
@@ -116,11 +117,11 @@ enum Fault probe_empty(void)
 static volatile uint32_t last_edge;
 void HAL_GPIO_EXTI_Rising_Callback(uint16_t pin)
 {
-    if (pin==GPIO_PIN_10) last_edge=HAL_GetTick();
+    if (pin==GPIO_PIN_10) { last_edge=HAL_GetTick(); edge_time=micros(); }
 }
 void HAL_GPIO_EXTI_Falling_Callback(uint16_t pin)
 {
-    if (pin==GPIO_PIN_10) last_edge=HAL_GetTick();
+    if (pin==GPIO_PIN_10) { last_edge=HAL_GetTick(); edge_time=micros(); }
 }
 bool contact_quiet(uint32_t now)
 {
