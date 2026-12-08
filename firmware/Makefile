@@ -63,6 +63,12 @@ Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.c \
 Core/Src/system_stm32c0xx.c  
 
 # ASM sources
+OS = Middlewares/FreeRTOS
+PORT = $(OS)/portable/GCC/ARM_CM0
+C_SOURCES += $(OS)/tasks.c $(OS)/queue.c $(OS)/list.c $(PORT)/port.c $(PORT)/portasm.c $(OS)/portable/MemMang/heap_4.c
+TICK_RATE ?= 1000
+DIAG ?= 0
+$(BUILD_DIR)/port.o: CFLAGS += -DSysTick_Handler=kernel_tick
 ASM_SOURCES =  \
 startup_stm32c031xx.s
 
@@ -117,7 +123,7 @@ AS_INCLUDES =
 
 # C includes
 C_INCLUDES =  \
--IApp -IDevices -IPlatform -ICore/Inc \
+-I$(OS)/include -I$(PORT) -IApp -IDevices -IPlatform -ICore/Inc \
 -IDrivers/STM32C0xx_HAL_Driver/Inc \
 -IDrivers/STM32C0xx_HAL_Driver/Inc/Legacy \
 -IDrivers/CMSIS/Device/ST/STM32C0xx/Include \
@@ -128,7 +134,7 @@ C_INCLUDES =  \
 ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -Wextra -fdata-sections -ffunction-sections
 
 CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -Wextra -fdata-sections -ffunction-sections
-CFLAGS += -fstack-usage -DREV=\"$(REV)\"
+CFLAGS += -DTICK_RATE=$(TICK_RATE) -DDIAG=$(DIAG) -fstack-usage -DREV=\"$(REV)\"
 
 ifeq ($(DEBUG), 1)
 CFLAGS += -g -gdwarf-2

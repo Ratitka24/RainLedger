@@ -1,3 +1,5 @@
+TICK_RATE ?= 1000
+DIAG ?= 0
 IMAGE ?= rainledger-arm:1
 
 .PHONY: image build clean
@@ -9,7 +11,7 @@ build: image
 	@test -e rain.img || dd if=/dev/zero of=rain.img bs=1048576 count=8
 	docker run --rm -v "$(CURDIR):/workspace" -w /workspace \
 		--user "$(shell id -u):$(shell id -g)" $(IMAGE) \
-		make -C firmware REV=$(shell git log -1 --format=%h -- firmware) all
+		make -C firmware TICK_RATE=$(TICK_RATE) DIAG=$(DIAG) REV=$(shell git log -1 --format=%h -- firmware) all
 
 clean:
 	$(MAKE) -C firmware clean

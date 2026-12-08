@@ -1,0 +1,54 @@
+#include "main.h"
+#include "instrument.h"
+#include "runtime.h"
+TaskHandle_t shell_task,sd_task,rain_task,analog_task,air_task;
+SemaphoreHandle_t serial_lock;
+static volatile unsigned running,ticks,tick_total,tick_peak,sw_at,sw_total,sw_count;
+extern void kernel_tick(void);
+void system_tick(void)
+{
+    if (!running) {HAL_IncTick();clock_tick();return;}
+    unsigned start=micros();
+    uwTick+=1000/TICK_RATE;
+    clock_tick();
+    kernel_tick();
+    unsigned d=micros()-start;
+    if (d>tick_peak) tick_peak=d;
+    tick_total+=d;
+    ticks++;
+}
+void entering(void *task)
+{
+    running=1;
+    if (sw_count) sw_total+=micros()-sw_at;
+    GPIOB->BSRR=(task==sd_task)?GPIO_PIN_6:(GPIO_PIN_6<<16);
+    GPIOB->BSRR=(task==rain_task)?GPIO_PIN_7:(GPIO_PIN_7<<16);
+}
+void leaving(void *task)
+{
+    (void)task;sw_at=micros();sw_count++;
+}
+void fatal(unsigned code)
+{
+    __disable_irq();
+    serial_lock=NULL;
+    report("FATAL %u",code);
+    for (;;) {}
+}
+void fail(unsigned code) {fatal(code);}
+void vApplicationStackOverflowHook(TaskHandle_t task,char *name)
+{
+    (void)task;(void)name;fatal(8001);
+}
+void vApplicationMallocFailedHook(void) { fatal(8002); }
+void os_stats(void)
+{
+    TaskHandle_t tasks[]={rain_task,analog_task,air_task,shell_task,sd_task,xTaskGetIdleTaskHandle()};
+    report("OS %u %u %u %u %u %u %u %u",micros(),ticks,tick_total,tick_peak,sw_count,sw_total,
+           xPortGetFreeHeapSize(),xPortGetMinimumEverFreeHeapSize());
+    for (unsigned i=0;i<6;i++) {
+        TaskStatus_t s;
+        vTaskGetInfo(tasks[i],&s,pdTRUE,eInvalid);
+        report("TASK %u %u %u",i,s.ulRunTimeCounter,s.usStackHighWaterMark*4);
+    }
+}

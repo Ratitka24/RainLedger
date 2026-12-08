@@ -3,6 +3,9 @@
 #include "input.h"
 #include "instrument.h"
 #include "card.h"
+#include "runtime.h"
+#if !DIAG
+static QueueHandle_t closed_q;
 
 typedef struct { uint32_t n,lo,total,hi; } Sample;
 typedef struct { Sample cost; uint32_t due,prev,jitter,skip; } Job;
@@ -58,8 +61,8 @@ static void rain(void)
     if (f&CLOSE) {
         closed.pa=air.error?0:air.last.pa;
         closed.dc=air.error?0:air.last.deci_c;
-        pending=closed;
-        closed_at=now;
+        if (xQueueSend(closed_q,&closed,0)!=pdPASS) write_errors++;
+        xTaskNotifyGive(sd_task);
         report("C %u %u %u %u %u %u",now,closed.seq,closed.tips,closed.um,closed.peak,now-closed.last-6000);
     }
     if (f&GAP) report("G %u %u",now,now-ledger.open.last-2000);
@@ -85,6 +88,7 @@ static void weather(bool start)
 }
 static void save(void)
 {
+    closed_at=pending.last+6000;
     GPIOB->BSRR=GPIO_PIN_4;
     bool ok=ready && append(&journal,&pending);
     GPIOB->BRR=GPIO_PIN_4;
@@ -122,6 +126,7 @@ static void command(Request q)
         next_seq=journal.latest+1-remaining;
         if (remaining) {export_at=micros(); GPIOB->BSRR=GPIO_PIN_3;}
         report("D %u %u",HAL_GetTick(),remaining);
+        xTaskNotifyGive(sd_task);
     }
 }
 static void summary(void)
@@ -137,7 +142,7 @@ static void init(void)
 {
     setup_clock();
     air.bus=air_wire();
-    report("RainLedger " REV " LOOP");
+    report("RainLedger " REV " RTOS %u",TICK_RATE);
     contact.raw=contact_down();
     report("I %u %u",HAL_GetTick(),contact.raw);
     dial();
@@ -154,28 +159,87 @@ static void init(void)
     report("BOOT %u %u %u %u %u %u %u %u",HAL_GetTick(),adc_first,air_first,contact_down(),ready,journal.latest,journal.good,journal.corrupt);
     for (int i=0;i<COUNT;i++) jobs[i].due=HAL_GetTick();
 }
-void bench(void)
+static void contact_worker(void *arg)
 {
-    init();
-    unsigned heartbeat=HAL_GetTick(),seq=0,prev=0;
-    for (;;) {
-        uint32_t t=micros();
-        if (prev) record(CYCLE,t-prev);
-        prev=t;
-        if (release(RAIN,1,HAL_GetTick())) {t=micros();rain();record(RAIN,micros()-t);}
-        if (release(ADCJOB,20,HAL_GetTick())) {t=micros();dial();record(ADCJOB,micros()-t);}
-        bool launch=!air.phase && release(AIR,100,HAL_GetTick());
-        if (launch || (air.phase && (int32_t)(HAL_GetTick()-air.due)>=0)) {
-            t=micros();weather(launch);record(launch?AIR:PHASE,micros()-t);
+    (void)arg;
+    while (1) {
+        if (release(RAIN,1,HAL_GetTick())) {
+            unsigned t=micros();rain();record(RAIN,micros()-t);
         }
+        vTaskDelay(1);
+    }
+}
+static void adc_worker(void *arg)
+{
+    (void)arg;
+    TickType_t next=xTaskGetTickCount();
+    while (1) {
+        if (release(ADCJOB,20,HAL_GetTick())) {
+            unsigned t=micros();dial();record(ADCJOB,micros()-t);
+        }
+        xTaskDelayUntil(&next,pdMS_TO_TICKS(20));
+    }
+}
+static void air_worker(void *arg)
+{
+    (void)arg;
+    TickType_t next=xTaskGetTickCount();
+    while (1) {
+        if (release(AIR,100,HAL_GetTick())) {
+            unsigned t=micros();weather(true);record(AIR,micros()-t);
+            while (air.phase) {
+                do {vTaskDelay(1);} while ((int32_t)(HAL_GetTick()-air.due)<0);
+                t=micros();weather(false);record(PHASE,micros()-t);
+            }
+        }
+        xTaskDelayUntil(&next,pdMS_TO_TICKS(100));
+    }
+}
+static void store_worker(void *arg)
+{
+    (void)arg;
+    for (;;) {
+        unsigned t=micros();
+        if (xQueueReceive(closed_q,&pending,0)==pdPASS) {save();record(STORE,micros()-t);}
+        else if (remaining) {dump_row();record(READ,micros()-t);}
+        else ulTaskNotifyTake(pdTRUE,portMAX_DELAY);
+    }
+}
+static void shell_worker(void *arg)
+{
+    (void)arg;
+    unsigned heartbeat=HAL_GetTick(),seq=0;
+    while (1) {
         Request q;
-        if (pop(&q)) {t=micros();command(q);record(COMMAND,micros()-t);}
-        if (pending.seq) {t=micros();save();record(STORE,micros()-t);}
-        else if (remaining) {t=micros();dump_row();record(READ,micros()-t);}
-        if (stats) summary();
+        if (pop(&q)) {
+            unsigned t=micros();command(q);record(COMMAND,micros()-t);
+        } else if (stats) {
+            summary();if (!stats) os_stats();
+        } else ulTaskNotifyTake(pdTRUE,pdMS_TO_TICKS(20));
         if (HAL_GetTick()-heartbeat>=5000) {
             heartbeat+=5000;
             report("H %u %u %u %u %u %u %u %u %u %u",++seq,HAL_GetTick(),micros(),events,journal.latest,used(),lost,ore,txfail,adc_code);
         }
     }
+}
+#endif
+void bench(void)
+{
+#if DIAG
+    setup_clock();
+    diagnostic();
+#else
+    init();
+    GPIO_InitTypeDef probe={.Pin=GPIO_PIN_6|GPIO_PIN_7,.Mode=GPIO_MODE_OUTPUT_PP};
+    HAL_GPIO_Init(GPIOB,&probe);
+    serial_lock=xSemaphoreCreateMutex();
+    closed_q=xQueueCreate(2,sizeof(Entry));
+    xTaskCreate(contact_worker,"rain",220,NULL,5,&rain_task);
+    xTaskCreate(adc_worker,"dial",196,NULL,4,&analog_task);
+    xTaskCreate(shell_worker,"console",244,NULL,3,&shell_task);
+    xTaskCreate(air_worker,"air",240,NULL,2,&air_task);
+    xTaskCreate(store_worker,"card",236,NULL,1,&sd_task);
+#endif
+    vTaskStartScheduler();
+    fatal(8003);
 }
