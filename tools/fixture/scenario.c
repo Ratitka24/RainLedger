@@ -7,7 +7,7 @@ static void send(uint8_t ch) { static uint8_t buf;buf=ch;uart_write(uart,&buf,1)
 static void step(void *unused)
 {
     (void)unused;
-    uint32_t ms=get_sim_nanos()/1000000;
+    uint32_t ms=(get_sim_nanos()+500000)/1000000;
     unsigned b=ms%5000,cycle=ms/5000;
     bool down=false,fault=false;
     float value=2.5f;
