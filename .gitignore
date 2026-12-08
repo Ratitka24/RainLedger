@@ -3,3 +3,5 @@ firmware/build/
 wokwi.vcd
 *.swp
 rain.img
+
+__pycache__/
