@@ -1,6 +1,7 @@
 #include "main.h"
 #include "instrument.h"
 #include "runtime.h"
+uint32_t epoch;
 TaskHandle_t shell_task,sd_task,rain_task,analog_task,air_task;
 SemaphoreHandle_t serial_lock;
 static volatile unsigned running,ticks,tick_total,tick_peak,sw_at,sw_total,sw_count;
@@ -44,7 +45,7 @@ void vApplicationMallocFailedHook(void) { fatal(8002); }
 void os_stats(void)
 {
     TaskHandle_t tasks[]={rain_task,analog_task,air_task,shell_task,sd_task,xTaskGetIdleTaskHandle()};
-    report("OS %u %u %u %u %u %u %u %u",micros(),ticks,tick_total,tick_peak,sw_count,sw_total,
+    report("OS %u %u %u %u %u %u %u %u",micros()-epoch,ticks,tick_total,tick_peak,sw_count,sw_total,
            xPortGetFreeHeapSize(),xPortGetMinimumEverFreeHeapSize());
     for (unsigned i=0;i<6;i++) {
         TaskStatus_t s;

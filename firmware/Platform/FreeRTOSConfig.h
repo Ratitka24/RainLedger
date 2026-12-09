@@ -37,7 +37,9 @@ void entering(void *task);
 void leaving(void *task);
 uint32_t micros(void);
 #define configASSERT(x) do { if (!(x)) fail(__LINE__); } while(0)
-#define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS() ((void)0)
-#define portGET_RUN_TIME_COUNTER_VALUE() micros()
+extern uint32_t epoch;
+#define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS() (epoch=micros())
+#define portGET_RUN_TIME_COUNTER_VALUE() (micros()-epoch)
 #define traceTASK_SWITCHED_IN() entering(pxCurrentTCB)
 #define traceTASK_SWITCHED_OUT() leaving(pxCurrentTCB)
+#define INCLUDE_vTaskPrioritySet 1
