@@ -5,7 +5,7 @@
 #include "task.h"
 #include "semphr.h"
 extern SemaphoreHandle_t serial_lock;
-extern TaskHandle_t shell_task;
+
 extern uint32_t _estack,_Min_Stack_Size;
 static uint32_t *bottom(void) {return (uint32_t*)((uintptr_t)&_estack-(uintptr_t)&_Min_Stack_Size);}
 void paint(void)
@@ -45,11 +45,6 @@ void USART2_IRQHandler(void)
             rx[head%32]=(Request){micros(),byte};
             __DMB();
             head++;
-            if (shell_task) {
-                BaseType_t wake=pdFALSE;
-                vTaskNotifyGiveFromISR(shell_task,&wake);
-                portYIELD_FROM_ISR(wake);
-            }
         }
     }
 }

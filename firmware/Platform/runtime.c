@@ -6,13 +6,18 @@ TaskHandle_t shell_task,sd_task,rain_task,analog_task,air_task;
 SemaphoreHandle_t serial_lock;
 static volatile unsigned running,ticks,tick_total,tick_peak,sw_at,sw_total,sw_count;
 extern void kernel_tick(void);
+static volatile unsigned deferred,pending_ticks;
 void system_tick(void)
 {
     if (!running) {HAL_IncTick();clock_tick();return;}
     unsigned start=micros();
     uwTick+=1000/TICK_RATE;
     clock_tick();
-    kernel_tick();
+    // Keep HAL wall time moving. A tick arriving inside a masked list
+    // change must not re-enter the scheduler on the simulated Cortex-M0+.
+    pending_ticks++;
+    if (__get_PRIMASK()) deferred++;
+    else while (pending_ticks) { pending_ticks--; kernel_tick(); }
     unsigned d=micros()-start;
     if (d>tick_peak) tick_peak=d;
     tick_total+=d;
@@ -44,6 +49,7 @@ void vApplicationStackOverflowHook(TaskHandle_t task,char *name)
 void vApplicationMallocFailedHook(void) { fatal(8002); }
 void os_stats(void)
 {
+    report("MASK %u %u",deferred,pending_ticks);
     TaskHandle_t tasks[]={rain_task,analog_task,air_task,shell_task,sd_task,xTaskGetIdleTaskHandle()};
     report("OS %u %u %u %u %u %u %u %u",micros()-epoch,ticks,tick_total,tick_peak,sw_count,sw_total,
            xPortGetFreeHeapSize(),xPortGetMinimumEverFreeHeapSize());

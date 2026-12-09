@@ -215,7 +215,7 @@ static void shell_worker(void *arg)
             unsigned t=micros();command(q);record(COMMAND,micros()-t);
         } else if (stats) {
             summary();if (!stats) os_stats();
-        } else ulTaskNotifyTake(pdTRUE,pdMS_TO_TICKS(20));
+        } else vTaskDelay(1);
         if (HAL_GetTick()-heartbeat>=5000) {
             heartbeat+=5000;
             report("H %u %u %u %u %u %u %u %u %u %u",++seq,HAL_GetTick(),micros(),events,journal.latest,used(),lost,ore,txfail,adc_code);
