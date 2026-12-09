@@ -6,7 +6,7 @@ TaskHandle_t shell_task,sd_task,rain_task,analog_task,air_task;
 SemaphoreHandle_t serial_lock;
 static volatile unsigned running,ticks,tick_total,tick_peak,sw_at,sw_total,sw_count;
 extern void kernel_tick(void);
-static volatile unsigned deferred,pending_ticks;
+static volatile unsigned deferred,pending_ticks,yield_later,postponed;
 void system_tick(void)
 {
     if (!running) {HAL_IncTick();clock_tick();return;}
@@ -49,7 +49,7 @@ void vApplicationStackOverflowHook(TaskHandle_t task,char *name)
 void vApplicationMallocFailedHook(void) { fatal(8002); }
 void os_stats(void)
 {
-    report("MASK %u %u",deferred,pending_ticks);
+    report("MASK %u %u %u",deferred,pending_ticks,postponed);
     TaskHandle_t tasks[]={rain_task,analog_task,air_task,shell_task,sd_task,xTaskGetIdleTaskHandle()};
     report("OS %u %u %u %u %u %u %u %u",micros()-epoch,ticks,tick_total,tick_peak,sw_count,sw_total,
            xPortGetFreeHeapSize(),xPortGetMinimumEverFreeHeapSize());
@@ -57,5 +57,25 @@ void os_stats(void)
         TaskStatus_t s;
         vTaskGetInfo(tasks[i],&s,pdTRUE,eInvalid);
         report("TASK %u %u %u",i,s.ulRunTimeCounter,s.usStackHighWaterMark*4);
+    }
+}
+
+// The simulator may enter PendSV even while PRIMASK is set. Defer a
+// task-level yield requested by FreeRTOS until the outer critical exit.
+// ISR yields in the tick handler remain the unmodified port operation.
+
+extern void __real_vPortYield(void);
+extern void __real_vPortExitCritical(void);
+void __wrap_vPortYield(void)
+{
+    if (__get_PRIMASK()) {yield_later=1;postponed++;}
+    else __real_vPortYield();
+}
+void __wrap_vPortExitCritical(void)
+{
+    __real_vPortExitCritical();
+    if (yield_later && !__get_PRIMASK()) {
+        yield_later=0;
+        __real_vPortYield();
     }
 }
